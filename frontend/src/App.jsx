@@ -1,122 +1,113 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { UserProvider } from './context/UserProvider';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <BrowserRouter>
+      <UserProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route
+              index
+              element={
+                <SectionPlaceholderPage
+                  title="Discover Surplus Food"
+                  description="Browse discounted food batches, filter by dietary tags, discount, and pickup date."
+                />
+              }
+            />
+            <Route
+              path="/listings/:id"
+              element={
+                <SectionPlaceholderPage
+                  title="Batch Details"
+                  description="View batch details, pickup window, reviews, and reserve packages."
+                />
+              }
+            />
+            <Route
+              path="/favourites"
+              element={
+                <SectionPlaceholderPage
+                  title="Favourites"
+                  description="Saved surplus batches stored separately per user."
+                />
+              }
+            />
+            <Route
+              path="/provider/listings"
+              element={
+                <SectionPlaceholderPage
+                  title="My Surplus Batches"
+                  description="Create and manage food batches and pickup windows."
+                  requireProvider
+                />
+              }
+            />
+            <Route
+              path="/transactions"
+              element={
+                <SectionPlaceholderPage
+                  title="Transactions"
+                  description="Track incoming and outgoing reservations and pickup statuses."
+                />
+              }
+            />
+            <Route
+              path="/transactions/:id"
+              element={
+                <SectionPlaceholderPage
+                  title="Transaction Details"
+                  description="Inspect status history and perform permitted lifecycle actions."
+                />
+              }
+            />
+            <Route
+              path="/pickup-planner"
+              element={
+                <SectionPlaceholderPage
+                  title="Pickup Planner"
+                  description="Plan collection times for confirmed and ready reservations."
+                />
+              }
+            />
+            <Route
+              path="/dashboard"
+              element={
+                <SectionPlaceholderPage
+                  title="Dashboard"
+                  description="Summary statistics, pending actions, and collection history."
+                />
+              }
+            />
+            <Route
+              path="/profile"
+              element={
+                <SectionPlaceholderPage
+                  title="My Profile"
+                  description="View and update your account details."
+                />
+              }
+            />
+            <Route
+              path="/users/:id"
+              element={
+                <SectionPlaceholderPage
+                  title="User Profile"
+                  description="Public profile details and listings."
+                />
+              }
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </UserProvider>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
