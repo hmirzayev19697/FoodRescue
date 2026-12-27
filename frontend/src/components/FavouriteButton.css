@@ -1,0 +1,19 @@
+.btn--secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn--secondary:hover {
+  background: var(--bg);
+}
+
+.btn--saved {
+  background: var(--brand-soft);
+  color: var(--brand);
+  border-color: #b7e1c9;
+}
+
+.btn--saved:hover {
+  background: #d8efe2;
+}
