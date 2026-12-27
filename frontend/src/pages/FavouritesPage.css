@@ -1,0 +1,141 @@
+.favourites-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.favourites-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.favourites-empty {
+  padding: 1.75rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.favourites-empty p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.favourites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+.fav-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.fav-card--unavailable {
+  background: #fafbfa;
+  border-style: dashed;
+}
+
+.fav-card__image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.fav-card__body {
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.fav-card__badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.fav-badge {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.fav-badge--ok {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.fav-badge--warning {
+  background: var(--warning-bg);
+  color: #92400e;
+  border: 1px solid var(--warning-border);
+}
+
+.fav-badge--muted {
+  background: #ecefed;
+  color: var(--muted);
+}
+
+.fav-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.fav-card__title:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.fav-card__provider {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.fav-card__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.fav-price-original {
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.fav-card__meta {
+  font-size: 0.86rem;
+}
+
+.fav-card__note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #92400e;
+}
+
+.fav-card__actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
