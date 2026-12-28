@@ -1,0 +1,79 @@
+.form-field select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.form-field [aria-invalid='true'] {
+  border-color: var(--danger-text);
+}
+
+/* App.css loads last, so this needs two classes to keep its border. */
+.btn.btn--danger {
+  background: var(--surface);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.btn.btn--danger:hover {
+  background: var(--danger-bg);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.batch-status {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.batch-status--ok {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.batch-status--warning {
+  background: var(--warning-bg);
+  color: #92400e;
+}
+
+.batch-status--muted {
+  background: #ecefed;
+  color: var(--muted);
+}
+
+.batch-facts {
+  margin: 0;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+}
+
+.batch-facts div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.5rem;
+}
+
+.batch-facts dt {
+  color: var(--muted);
+}
+
+.batch-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.batch-section {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
