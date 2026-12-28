@@ -1,10 +1,14 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { RequireProvider } from './components/RequireProvider';
 import { FavouritesProvider } from './context/FavouritesProvider';
 import { UserProvider } from './context/UserProvider';
 import { FavouritesPage } from './pages/FavouritesPage';
+import { ListingCreatePage } from './pages/ListingCreatePage';
+import { ListingEditPage } from './pages/ListingEditPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { ProviderListingsPage } from './pages/ProviderListingsPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
 import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
 import './App.css';
@@ -35,16 +39,11 @@ export function App() {
                 }
               />
               <Route path="/favourites" element={<FavouritesPage />} />
-              <Route
-                path="/provider/listings"
-                element={
-                  <SectionPlaceholderPage
-                    title="My Surplus Batches"
-                    description="Create and manage food batches and pickup windows."
-                    requireProvider
-                  />
-                }
-              />
+              <Route element={<RequireProvider />}>
+                <Route path="/provider/listings" element={<ProviderListingsPage />} />
+                <Route path="/provider/listings/new" element={<ListingCreatePage />} />
+                <Route path="/provider/listings/:id/edit" element={<ListingEditPage />} />
+              </Route>
               <Route
                 path="/transactions"
                 element={
