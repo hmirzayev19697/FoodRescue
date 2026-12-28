@@ -3,6 +3,7 @@ import { Layout } from './components/Layout';
 import { RequireProvider } from './components/RequireProvider';
 import { FavouritesProvider } from './context/FavouritesProvider';
 import { UserProvider } from './context/UserProvider';
+import { DiscoveryPage } from './pages/DiscoveryPage';
 import { FavouritesPage } from './pages/FavouritesPage';
 import { ListingCreatePage } from './pages/ListingCreatePage';
 import { ListingEditPage } from './pages/ListingEditPage';
@@ -20,15 +21,7 @@ export function App() {
         <FavouritesProvider>
           <Routes>
             <Route element={<Layout />}>
-              <Route
-                index
-                element={
-                  <SectionPlaceholderPage
-                    title="Discover Surplus Food"
-                    description="Browse discounted food batches, filter by dietary tags, discount, and pickup date."
-                  />
-                }
-              />
+              <Route index element={<DiscoveryPage />} />
               <Route
                 path="/listings/:id"
                 element={
