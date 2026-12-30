@@ -6,6 +6,7 @@ import { UserProvider } from './context/UserProvider';
 import { DiscoveryPage } from './pages/DiscoveryPage';
 import { FavouritesPage } from './pages/FavouritesPage';
 import { ListingCreatePage } from './pages/ListingCreatePage';
+import { ListingDetailsPage } from './pages/ListingDetailsPage';
 import { ListingEditPage } from './pages/ListingEditPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -22,15 +23,7 @@ export function App() {
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<DiscoveryPage />} />
-              <Route
-                path="/listings/:id"
-                element={
-                  <SectionPlaceholderPage
-                    title="Batch Details"
-                    description="View batch details, pickup window, reviews, and reserve packages."
-                  />
-                }
-              />
+              <Route path="/listings/:id" element={<ListingDetailsPage />} />
               <Route path="/favourites" element={<FavouritesPage />} />
               <Route element={<RequireProvider />}>
                 <Route path="/provider/listings" element={<ProviderListingsPage />} />
