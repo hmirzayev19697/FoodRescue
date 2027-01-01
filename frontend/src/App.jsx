@@ -13,6 +13,8 @@ import { ProfilePage } from './pages/ProfilePage';
 import { ProviderListingsPage } from './pages/ProviderListingsPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
 import { SectionPlaceholderPage } from './pages/SectionPlaceholderPage';
+import { TransactionDetailsPage } from './pages/TransactionDetailsPage';
+import { TransactionsPage } from './pages/TransactionsPage';
 import './App.css';
 
 export function App() {
@@ -30,24 +32,8 @@ export function App() {
                 <Route path="/provider/listings/new" element={<ListingCreatePage />} />
                 <Route path="/provider/listings/:id/edit" element={<ListingEditPage />} />
               </Route>
-              <Route
-                path="/transactions"
-                element={
-                  <SectionPlaceholderPage
-                    title="Transactions"
-                    description="Track incoming and outgoing reservations and pickup statuses."
-                  />
-                }
-              />
-              <Route
-                path="/transactions/:id"
-                element={
-                  <SectionPlaceholderPage
-                    title="Transaction Details"
-                    description="Inspect status history and perform permitted lifecycle actions."
-                  />
-                }
-              />
+              <Route path="/transactions" element={<TransactionsPage />} />
+              <Route path="/transactions/:id" element={<TransactionDetailsPage />} />
               <Route
                 path="/pickup-planner"
                 element={
